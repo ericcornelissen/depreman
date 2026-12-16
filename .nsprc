@@ -3,6 +3,10 @@
     "active": true,
     "notes": "fixed version is within the supported version range"
   },
+  "GHSA-rfgr-cjwv-66j6": {
+    "active": true,
+    "notes": "fixed version is within the supported version range"
+  },
   "GHSA-ggr8-5vv4-36mx": {
     "active": true,
     "expiry": "2027-01-01",
