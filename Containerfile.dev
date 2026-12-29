@@ -15,7 +15,7 @@
 # OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-FROM docker.io/node:26.0.0-alpine3.23
+FROM docker.io/node:26.15.1-alpine3.25
 
 RUN apk add --no-cache bash git mandoc \
  && git config --global --add safe.directory /depreman

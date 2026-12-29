@@ -18,7 +18,9 @@
   "keywords": [
     "deprecations"
   ],
-  "bin": "./bin/cli.js",
+  "bin": {
+    "depreman": "bin/cli.js"
+  },
   "man": "./bin/man/depreman.1",
   "type": "module",
   "engines": {

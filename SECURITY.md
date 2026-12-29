@@ -7,14 +7,14 @@ appreciate your efforts to responsibly disclose your findings. Due to the
 non-funded and open-source nature of the project, we take a best-efforts
 approach when it comes to engaging with security reports.
 
-This document should be considered expired after 2027-01-01. If you are reading
+This document should be considered expired after 2027-06-01. If you are reading
 this after that date, try to find an up-to-date version in the official source
 repository.
 
 ## Supported Versions
 
-The table below shows which versions of the project are currently supported
-with security updates.
+The table below shows which versions of the project are currently supported with
+security updates.
 
 | Version | End-of-life |
 | ------: | :---------- |
@@ -32,7 +32,7 @@ project, either (in order of preference):
 Please do not open a regular issue or Pull Request in the public repository.
 
 If a security issue only affects an unsupported version of the project, or the
-latest version of a supported version range isn't affected, please report it
+latest version of a supported version range is not affected, please report it
 publicly. For example, as a regular issue in the public repository. If in doubt,
 report the issue privately.
 
@@ -51,9 +51,10 @@ publicly because it is not considered sensitive.
 
 #### In Scope
 
-- Bugs with a security implication that can be triggered through inputs not
-  provided by the user invoking the software.
-- Insecure suggestions or snippets in the documentation.
+- Logic bugs with a security implication that can be triggered through the
+  public API.
+- Insecure suggestions or snippets in the documentation, unless explicitly
+  stated.
 - Security misconfigurations in the continuous integration and delivery pipeline
   or software supply chain.
 
@@ -75,6 +76,7 @@ Try to include as many of the following items as possible in a security report:
 - The earliest affected version
 - A suggested patch
 - An automated regression test
+- A fuzz input seed or test
 
 [cwe]: https://cwe.mitre.org/
 
@@ -92,19 +94,23 @@ the repository is considered untrusted.
 ## Advisories
 
 An advisory will be created only if a vulnerability affects at least one
-released versions of the project. The affected versions range of an advisory
+released version of the project. The affected version range of an advisory
 will by default include all unsupported versions of the project at the time of
 disclosure.
 
 All advisories are listed in the table below, ordered most to least recent by
 publication date.
 
-| ID               | Date       | Affected versions | Patched versions |
-| :--------------- | :--------- | :---------------- | :--------------- |
-| -                | -          | -                 | -                |
+| ID               | Date       | Affected version(s) | Patched version(s) | Credit |
+| :--------------- | :--------- | :------------------ | :----------------- | :----- |
+| -                | -          | -                   | -                  | -      |
 
 ## Acknowledgments
 
+If you conduct a security audit of this project we would like to acknowledge it.
+If you found a security issue, you will be credited in the advisory. If you find
+nothing but the audit report is publicly available we will acknowledge it too.
+
 We would like to publicly thank the following reporters:
 
-- _none yet_
+- _None yet_
