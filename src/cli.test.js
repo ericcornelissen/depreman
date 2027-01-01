@@ -31,6 +31,8 @@ test("cli.js", async (t) => {
 		"--package-manager=npm",
 		"--package-manager=yarn",
 		"--report-unused",
+		"--report-unused=error",
+		"--report-unused=warn",
 		"--version",
 	];
 
@@ -85,7 +87,11 @@ test("cli.js", async (t) => {
 				(options.include.includes("--package-manager=npm") && options.include.includes("--package-manager=yarn"))
 				||
 				!(args.includes("--package-manager=npm") && args.includes("--package-manager=yarn"))
-			);
+			).filter((args) => {
+				const reportUnused = args.filter(arg => arg.startsWith("--report-unused"));
+				const included = options.include.filter(arg => arg.startsWith("--report-unused"));
+				return reportUnused.length <= Math.max(included.length, 1);
+			});
 		},
 	};
 
@@ -279,18 +285,42 @@ test("cli.js", async (t) => {
 			});
 		});
 
-		await t.test("--report-unused", () => {
-			fc.assert(
-				fc.property(
-					arbitrary.flags({ include: ["--report-unused"] }),
-					(args) => {
-						const argv = [...base, ...args];
-						const got = parseArgv(argv);
-						assert.ok(got.isOk());
-						assert.ok(got.value().reportUnused);
-					},
-				),
-			);
+		await t.test("--report-unused", async (t) => {
+			const testCases = {
+				"--report-unused": "error",
+				"--report-unused=error": "error",
+				"--report-unused=warn": "warn",
+			};
+
+			for (const [flag, want] of Object.entries(testCases)) {
+				await t.test(flag, () => {
+					fc.assert(
+						fc.property(
+							arbitrary.flags({ include: [flag] }),
+							(args) => {
+								const argv = [...base, ...args];
+								const got = parseArgv(argv);
+								assert.ok(got.isOk());
+								assert.equal(got.value().reportUnused, want);
+							},
+						),
+					);
+				});
+			}
+
+			await t.test("conflicting values", () => {
+				fc.assert(
+					fc.property(
+						arbitrary.flags({ include: ["--report-unused=error", "--report-unused=warn"] }),
+						(args) => {
+							const argv = [...base, ...args];
+							const got = parseArgv(argv);
+							assert.ok(got.isErr());
+							assert.equal(got.error(), "spurious flag(s): --report-unused=error");
+						},
+					),
+				);
+			});
 		});
 
 		await t.test("--version", () => {

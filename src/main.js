@@ -95,7 +95,7 @@ async function depreman(options) {
 		stdout.write(`${report}\n`);
 	}
 
-	const ok = isSuccess(result, unused);
+	const ok = isSuccess(result, unused, options);
 	return ok ? EXIT_CODE_SUCCESS : EXIT_CODE_FAILURE;
 }
 
@@ -103,8 +103,9 @@ async function depreman(options) {
  * @returns {ExitCode}
  */
 function help() {
-	stdout.write(`depreman [-h|--help] [--version] [--errors-only] [--report-unused]
-         [--omit=<dev|optional|peer> ...] [--package-manager=<npm|yarn>]
+	stdout.write(`depreman [-h|--help] [--version] [--errors-only]
+         [--report-unused[=<error|warn>]] [--omit=<dev|optional|peer> ...]
+         [--package-manager=<npm|yarn>]
 
 Manage deprecation warnings. Create an '.ndmrc' file with a JSON-based config
 to ignore deprecation warnings for your dependencies.
@@ -117,8 +118,9 @@ to ignore deprecation warnings for your dependencies.
       Omit deprecation warnings for development, optional, or peer dependencies.
    --package-manager=<npm|yarn>
       Which package manager to use, 'npm' (default) or 'yarn'.
-   --report-unused
-      Report and fail for unused ignore directives.
+   --report-unused[=<error|warn>]
+      Report unused ignore directives and fail ('error', default) or not
+      ('warn').
    --version
       Show the version of depreman and relevant software.
 
