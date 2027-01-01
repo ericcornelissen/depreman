@@ -86,7 +86,7 @@
     "lcov-total": "2.1.1",
     "licensee": "13.0.0",
     "lockfile-lint": "5.1.0",
-    "ls-engines": "0.10.0",
+    "ls-engines": "0.10.1",
     "publint": "0.3.22",
     "strip-directives": "2.2.1",
     "which": "7.0.0"
