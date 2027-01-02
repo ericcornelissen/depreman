@@ -17,10 +17,11 @@ import { typeOf, types } from "./types.js";
 /**
  * @param {Results} result
  * @param {Unused} unused
+ * @param {Options} options
  * @returns {boolean}
  */
-export function isSuccess(result, unused) {
-	if (unused.length > 0) {
+export function isSuccess(result, unused, options) {
+	if (unused.length > 0 && options.reportUnused !== "warn") {
 		return false;
 	}
 
@@ -121,6 +122,7 @@ function pkgToString(pkg) {
 /**
  * @typedef Options
  * @property {boolean} everything Whether to output all deprecations.
+ * @property {"error" | "warn" | false} reportUnused Whether unused ignore directives are a failure.
  */
 
 /** @import { Styler } from "./style.js" */

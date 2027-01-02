@@ -42,7 +42,7 @@ function parse(argv) {
 		omitOptional: removeFromList(argv, "--omit=optional"),
 		omitPeer: removeFromList(argv, "--omit=peer"),
 		packageManager: packageManager(argv),
-		reportUnused: removeFromList(argv, "--report-unused"),
+		reportUnused: reportUnused(argv),
 		version: removeFromList(argv, "--version"),
 	};
 
@@ -95,6 +95,22 @@ function packageManager(argv) {
 }
 
 /**
+ * @param {string[]} argv
+ * @returns {"error" | "warn" | false}
+ */
+function reportUnused(argv) {
+	if (removeFromList(argv, "--report-unused=warn")) {
+		return "warn";
+	}
+
+	if (removeFromList(argv, "--report-unused=error") || removeFromList(argv, "--report-unused")) {
+		return "error";
+	}
+
+	return false;
+}
+
+/**
  * @typedef Config
  * @property {boolean} help
  * @property {boolean} everything
@@ -102,7 +118,7 @@ function packageManager(argv) {
  * @property {boolean} omitOptional
  * @property {boolean} omitPeer
  * @property {"npm" | "yarn"} packageManager
- * @property {boolean} reportUnused
+ * @property {"error" | "warn" | false} reportUnused
  * @property {boolean} version
  */
 

@@ -9,7 +9,7 @@ Versioning].
 
 ## Unreleased
 
-- _No changes yet_
+- Add `--report-unused=warn` to report unused ignore directives without failing.
 
 ## 0.4.0 (2026-07-31)
 

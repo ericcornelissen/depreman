@@ -284,6 +284,7 @@ foo@2.7.1 ${styler.italic(`("not maintained anymore")`)}:
 		"one unused ignore": {
 			options: {
 				everything: false,
+				reportUnused: "error",
 			},
 			results: [],
 			unused: [
@@ -295,13 +296,55 @@ foo@2.7.1 ${styler.italic(`("not maintained anymore")`)}:
 	. > foo@3.1.4 > bar@2.7.1`,
 			}
 		},
+		"one unused ignore, only warn": {
+			options: {
+				everything: false,
+				reportUnused: "warn",
+			},
+			results: [],
+			unused: [
+				["foo@3.1.4", "bar@2.7.1"],
+			],
+			want: {
+				ok: true,
+				report: `Unused ignore directives(s):
+	. > foo@3.1.4 > bar@2.7.1`,
+			}
+		},
+		"one unused ignore and one deprecation, only warn": {
+			options: {
+				everything: false,
+				reportUnused: "warn",
+			},
+			results: [
+				{
+					name: "foobar",
+					version: "3.1.4",
+					reason: "no longer maintained",
+					kept: [
+						{ path: [{ name: "foobar", version: "3.1.4" }] }
+					],
+					ignored: [],
+				},
+			],
+			unused: [
+				["foo@3.1.4", "bar@2.7.1"],
+			],
+			want: {
+				ok: false,
+				report: `foobar@3.1.4 ${styler.italic(`("no longer maintained")`)}:
+	. > foobar@3.1.4
+Unused ignore directives(s):
+	. > foo@3.1.4 > bar@2.7.1`,
+			}
+		},
 	};
 
 	await t.test("isSuccesss", async (t) => {
 		for (const [name, testCase] of Object.entries(testCases)) {
-			const { results, unused, want } = testCase;
+			const { options, results, unused, want } = testCase;
 			await t.test(name, () => {
-				const got = isSuccess(results, unused);
+				const got = isSuccess(results, unused, options);
 				assert.equal(got, want.ok);
 			});
 		}
