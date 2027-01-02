@@ -57,13 +57,15 @@ export function removeIgnored(config, deprecations) {
 
 /**
  * @param {Config} config
+ * @param {Options} options
  * @param {string[]} path
  * @returns {string[][]}
  */
-export function unusedIgnores(config, path=[]) {
+export function unusedIgnores(config, options={}, path=[]) {
 	const unused = [];
 	const isUsed = config[kUsed];
-	if (!isUsed && Object.hasOwn(config, kIgnore)) {
+	const isOmitted = isScopeOmitted(config, options);
+	if (!isUsed && !isOmitted && Object.hasOwn(config, kIgnore)) {
 		unused.push(path);
 	}
 
@@ -73,7 +75,7 @@ export function unusedIgnores(config, path=[]) {
 		}
 
 		const nestedPath = [...path, rule];
-		const nestedUnused = unusedIgnores(config[rule], nestedPath);
+		const nestedUnused = unusedIgnores(config[rule], options, nestedPath);
 		unused.push(...nestedUnused);
 	}
 
@@ -188,6 +190,24 @@ function isInScope(config, scope) {
 }
 
 /**
+ * @param {Config} config
+ * @param {Options} options
+ * @returns {boolean}
+ */
+function isScopeOmitted(config, options) {
+	const scopes = config[kScope];
+	if (scopes === undefined) {
+		return false;
+	}
+
+	return scopes.some(scope => (
+		(scope === "dev" && options.omitDev)
+		|| (scope === "optional" && options.omitOptional)
+		|| (scope === "peer" && options.omitPeer)
+	));
+}
+
+/**
  * @param {string} pkg
  * @returns {[string, string]}
  */
@@ -205,6 +225,13 @@ function parseRule(pkg) {
  * @property {string} reason
  * @property {{path: string[], reason: boolean | string}} ignored
  * @property {{path: string[]}} kept
+ */
+
+/**
+ * @typedef Options
+ * @property {boolean} omitDev
+ * @property {boolean} omitOptional
+ * @property {boolean} omitPeer
  */
 
 /** @import { Config, Scope } from "./config.js" */

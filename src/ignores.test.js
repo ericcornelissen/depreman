@@ -1197,12 +1197,133 @@ await t.test("removeIgnored", async (t) => {
 					["bar@2.0.0"],
 				],
 			},
+			"unused ignore directive scoped to omitted dev": {
+				config: {
+					"better-npm-audit@^3.11.0": {
+						"lodash.get@4.4.2": {
+							"#ignore": "only used in dev",
+							"#scope": ["dev"],
+						},
+					},
+				},
+				options: {
+					omitDev: true,
+					omitOptional: false,
+					omitPeer: false,
+				},
+				want: [],
+			},
+			"unused ignore directive scoped to omitted optional": {
+				config: {
+					"package@1.0.0": {
+						"#ignore": "only used in optional",
+						"#scope": ["optional"],
+					},
+				},
+				options: {
+					omitDev: false,
+					omitOptional: true,
+					omitPeer: false,
+				},
+				want: [],
+			},
+			"unused ignore directive scoped to omitted peer": {
+				config: {
+					"package@1.0.0": {
+						"#ignore": "only used in peer",
+						"#scope": ["peer"],
+					},
+				},
+				options: {
+					omitDev: false,
+					omitOptional: false,
+					omitPeer: true,
+				},
+				want: [],
+			},
+			"unused ignore directive with multiple scopes, one omitted": {
+				config: {
+					"package@1.0.0": {
+						"#ignore": "used in dev and optional",
+						"#scope": ["dev", "optional"],
+					},
+				},
+				options: {
+					omitDev: true,
+					omitOptional: false,
+					omitPeer: false,
+				},
+				want: [],
+			},
+			"unused ignore directive scoped to non-omitted scope": {
+				config: {
+					"package@1.0.0": {
+						"#ignore": "only used in dev",
+						"#scope": ["dev"],
+					},
+				},
+				options: {
+					omitDev: false,
+					omitOptional: true,
+					omitPeer: true,
+				},
+				want: [
+					["package@1.0.0"],
+				],
+			},
+			"unused ignore directive scoped to prod with all omit flags": {
+				config: {
+					"package@1.0.0": {
+						"#ignore": "used in prod",
+						"#scope": ["prod"],
+					},
+				},
+				options: {
+					omitDev: true,
+					omitOptional: true,
+					omitPeer: true,
+				},
+				want: [
+					["package@1.0.0"],
+				],
+			},
+			"unused ignore directive without scope with omit flags": {
+				config: {
+					"package@1.0.0": {
+						"#ignore": "unscoped",
+					},
+				},
+				options: {
+					omitDev: true,
+					omitOptional: true,
+					omitPeer: true,
+				},
+				want: [
+					["package@1.0.0"],
+				],
+			},
+			"unused wildcard ignore directive scoped to omitted dev": {
+				config: {
+					"foo@1.0.0": {
+						"*": {
+							"#ignore": "dev wildcard",
+							"#scope": ["dev"],
+						},
+					},
+				},
+				options: {
+					omitDev: true,
+					omitOptional: false,
+					omitPeer: false,
+				},
+				want: [],
+			},
 		};
 
 		for (const [name, testCase] of Object.entries(testCases)) {
-			const { config, want } = testCase;
+			const { config, options, want } = testCase;
 			await t.test(name, () => {
-				const got = unusedIgnores(config);
+				const got = unusedIgnores(config, options);
 				assert.deepEqual(got, want);
 			});
 		}

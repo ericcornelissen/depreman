@@ -89,7 +89,7 @@ async function depreman(options) {
 	}
 
 	const result = removeIgnored(config.value(), deprecations.value());
-	const unused = options.reportUnused ? unusedIgnores(config.value()) : [];
+	const unused = options.reportUnused ? unusedIgnores(config.value(), options) : [];
 	const report = makeReport(result, unused, options, style.create());
 	if (report) {
 		stdout.write(`${report}\n`);
